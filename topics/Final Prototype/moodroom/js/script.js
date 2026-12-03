@@ -158,3 +158,17 @@ function drawTitle() {
 function allLoaded() {
   return playlistData && songs.length === playlistData.songs.length;
 }
+
+/**
+ * Draws the song list
+ */
+function drawList() {
+  push();
+  noStroke();
+
+  // Dark box behind the list
+  fill(0, 0, 0, 140);
+  rect(40, 40, 400, 440, 12);
+
+  pop();
+}
