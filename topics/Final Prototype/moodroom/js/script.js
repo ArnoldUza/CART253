@@ -50,8 +50,18 @@ async function setup() {
  * Draws the background
 */
 function draw() {
-    background(30);
-    drawArt();
+    if (!scene.background) {
+    return;
+  }
+
+  background(scene.background);
+  drawArt();
+
+  if (state === "title") {
+    drawTitle();
+  } else if (state === "player") {
+    drawList();
+  }
 }
 
 /**
