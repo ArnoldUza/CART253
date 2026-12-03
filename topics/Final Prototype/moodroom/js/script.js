@@ -78,7 +78,7 @@ async function addSong(title, artist, path) {
     sound: null
   };
   songs[index].sound = await loadSound(path);
-
+}
 /**
  * Plays the song at this index (if it has loaded)
  */
@@ -253,5 +253,4 @@ function keyPressed() {
       playing = true;
     }
   }
-}
 }
