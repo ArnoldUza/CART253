@@ -18,6 +18,12 @@ const scene = {
     circles: []
 }
 
+// "title" or "player"
+let state = "title";
+
+// One object per song
+const songs = [];
+
 /**
  * Load the JSON data
  */
@@ -42,6 +48,18 @@ function draw() {
     background(30);
     drawArt();
 }
+
+/**
+ * Makes a song object and adds it to the songs array
+ */
+function addSong(title, artist, path) {
+  songs.push({
+    title: title,
+    artist: artist,
+    sound: loadSound(path)
+  });
+}
+
 
 /**
  * Picks a random palette from art.json and makes random circles
