@@ -39,8 +39,17 @@ function preload() {
 /**
  * Creates the canvas
 */
-function setup() {
+async function setup() {
     createCanvas(960, 600);
+
+     // Double-check whether your folder is "assets/data/" or "assets/json/"!
+  playlistData = await loadJSON("assets/data/playlist.json");
+  artData = await loadJSON("assets/data/art.json");
+
+    // Load every song from playlist.json into the songs array
+  for (let songData of playlistData.songs) {
+    addSong(songData.title, songData.artist, songData.file);
+  }
     rollScene();
 }
 

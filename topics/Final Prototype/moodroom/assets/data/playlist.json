@@ -5,49 +5,49 @@
       "title": "Feather",
       "artist": "Nujabes",
       "mood": "calm",
-      "file": "assets/sounds/Nujabes - Feather.mp3"
+      "file": "assets/sounds/nujabes-feather.mp3"
     },
     {
       "title": "Everything I Am",
       "artist": "Kanye West",
       "mood": "neon",
-      "file": "assets/sounds/Everything I Am - Kanye West.mp3"
+      "file": "assets/sounds/everything-i-am.mp3"
     },
     {
       "title": "HUNTING FOR YOUR DREAM",
       "artist": "GALNERYUS",
       "mood": "calm",
-      "file": "assets/sounds/HUNTING FOR YOUR DREAM - GALNERYUS.mp3"
+      "file": "assets/sounds/hunting-for-your-dream.mp3"
     },
     {
       "title": "Cello Suite No. 1 in G Major, Prélude",
       "artist": "J.S. Bach",
       "mood": "neon",
-      "file": "assets/sounds/Yo-Yo Ma - Bach_ Cello Suite No. 1 in G Major, Prélude.mp3"
+      "file": "assets/sounds/bach-cello-suite-1.mp3"
     },
     {
       "title": "2010 Justin Bieber",
       "artist": "Lucy Bedroque",
       "mood": "calm",
-      "file": "assets/sounds/lucy bedroque - 2010 Justin Bieber.mp3"
+      "file": "assets/sounds/2010-justin-bieber.mp3"
     },
     {
       "title": "24/7",
       "artist": "slayr",
       "mood": "neon",
-      "file": "assets/sounds/slayr - 24_7.mp3"
+      "file": "assets/sounds/24-7.mp3"
     },
     {
       "title": "Nocturne No 2 in E flat major, Op 55",
       "artist": "Frédéric Chopin",
       "mood": "calm",
-      "file": "assets/sounds/Chopin - Nocturne No 2 in E flat major, Op 55.mp3"
+      "file": "assets/sounds/chopin-nocturne-55.mp3"
     },
     {
       "title": "Dearly Beloved (KH II Version)",
       "artist": "Yoko Shimomura",
       "mood": "neon",
-      "file": "assets/sounds/Dearly Beloved (KH II Version) - Yoko Shimomura.mp3"
+      "file": "assets/sounds/dearly-beloved.mp3"
     }
   ]
 }
