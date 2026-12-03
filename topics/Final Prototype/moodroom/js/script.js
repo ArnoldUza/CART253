@@ -41,11 +41,14 @@ async function setup() {
     artData = await loadJSON("assets/data/art.json");
      rollScene();
 
-   // Start loading all songs at the same time (in parallel)
-  for (let i = 0; i < playlistData.songs.length; i++) {
-    const songData = playlistData.songs[i];
-    addSong(i, songData.title, songData.artist, songData.file);
-  }
+const first = playlistData.songs[0];
+await addSong(0, first.title, first.artist, first.file);
+
+// charging the other in the background
+for (let i = 1; i < playlistData.songs.length; i++) {
+  const songData = playlistData.songs[i];
+  addSong(i, songData.title, songData.artist, songData.file);
+}
     
 }
 
