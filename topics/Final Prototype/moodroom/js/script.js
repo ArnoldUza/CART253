@@ -188,5 +188,11 @@ function drawList() {
 
   }
 
+    // Small hint at the bottom
+  fill(160);
+  textSize(11);
+  text(playing ? "SPACE to pause • Click a song to play" : "PAUSED • SPACE to resume", 65, 450);
+
+
   pop();
 }
