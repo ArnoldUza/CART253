@@ -235,3 +235,18 @@ function mousePressed() {
     }
   }
 }
+
+/**
+ * Spacebar: pause or resume
+ */
+function keyPressed() {
+  if (state === "player" && key === " ") {
+    if (playing) {
+      songs[current].sound.pause();
+      playing = false;
+    } else {
+      songs[current].sound.play();
+      playing = true;
+    }
+  }
+}
