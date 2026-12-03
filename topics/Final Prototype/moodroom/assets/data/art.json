@@ -1,0 +1,28 @@
+{
+  "palettes": [
+    {
+      "background": "#2b1b3d",
+      "colors": ["#ffb997", "#f67e7d", "#c8667f", "#ffd9b7"]
+    },
+    {
+      "background": "#1d2b53",
+      "colors": ["#ffcd75", "#ffa36c", "#f4f4a1", "#7fc8f8"]
+    },
+    {
+      "background": "#0f2a35",
+      "colors": ["#7fd1ae", "#a8e6cf", "#56a3a6", "#dcedc1"]
+    },
+    {
+      "background": "#0d0221",
+      "colors": ["#ff2a6d", "#05d9e8", "#d1f7ff", "#7b2ff7"]
+    },
+    {
+      "background": "#1b1034",
+      "colors": ["#ffd23f", "#ee4266", "#3bceac", "#0ead69"]
+    },
+    {
+      "background": "#10141f",
+      "colors": ["#6c8ebf", "#9db4d6", "#4a6fa5", "#c5d5ea"]
+    }
+  ]
+}

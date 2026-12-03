@@ -9,12 +9,14 @@
 
 // The JSON data
 let playlistData = undefined;
+let artData = undefined;
 
 /**
  * Load the JSON data
  */
 function preload() {
-  playlistData = loadJSON("assets/json/playlist.json");
+  playlistData = loadJSON("assets/data/playlist.json");
+  artData = loadJSON("assets/data/art.json");
 }
 
 /**
