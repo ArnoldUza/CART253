@@ -35,6 +35,8 @@ let playing = false;
 async function setup() {
     createCanvas(960, 600);
 
+     rollScene();
+
     playlistData = await loadJSON("assets/data/playlist.json");
     artData = await loadJSON("assets/data/art.json");
 
@@ -42,7 +44,7 @@ async function setup() {
   for (let songData of playlistData.songs) {
     await addSong(songData.title, songData.artist, songData.file);
   }
-    rollScene();
+    
 }
 
 
@@ -67,11 +69,12 @@ function draw() {
 /**
  * Makes a song object and adds it to the songs array
  */
-function addSong(title, artist, path) {
+async function addSong(title, artist, path) {
+  const sound = await loadSound(path);
   songs.push({
     title: title,
     artist: artist,
-    sound: loadSound(path)
+    sound: sound
   });
 }
 
@@ -80,7 +83,7 @@ function addSong(title, artist, path) {
  */
 function playSong(index) {
   const song = songs[index];
-  if (!song.sound.isLoaded()) {
+  if (!song || !song.sound) {
     return;
   }
 
