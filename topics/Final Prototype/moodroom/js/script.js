@@ -24,6 +24,10 @@ let state = "title";
 // One object per song
 const songs = [];
 
+// Which song is current (-1 = none) and is it playing?
+let current = -1;
+let playing = false;
+
 /**
  * Load the JSON data
  */
@@ -58,6 +62,28 @@ function addSong(title, artist, path) {
     artist: artist,
     sound: loadSound(path)
   });
+}
+
+/**
+ * Plays the song at this index (if it has loaded)
+ */
+function playSong(index) {
+  const song = songs[index];
+  if (!song.sound.isLoaded()) {
+    return;
+  }
+
+  // Stop whatever was playing
+  if (current >= 0) {
+    songs[current].sound.stop();
+  }
+
+  current = index;
+  song.sound.play();
+  playing = true;
+
+  // New song = new random background
+  rollScene();
 }
 
 
