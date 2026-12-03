@@ -216,3 +216,22 @@ function startPlayer() {
   state = "player";
   playSong(0);
 }
+
+/**
+ * Click: start or pick a song from the list
+ */
+function mousePressed() {
+  if (state === "title" && allLoaded()) {
+    startPlayer();
+    return;
+  }
+
+  if (state === "player") {
+    for (let i = 0; i < songs.length; i++) {
+      const y = 65 + i * 48;
+      if (mouseX >= 40 && mouseX <= 440 && mouseY >= y && mouseY <= y + 40) {
+        playSong(i);
+      }
+    }
+  }
+}
