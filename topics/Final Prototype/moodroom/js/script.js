@@ -206,3 +206,13 @@ function drawList() {
 
   pop();
 }
+
+
+/**
+ * Gets the audio going and moves to the player
+ */
+function startPlayer() {
+  userStartAudio();
+  state = "player";
+  playSong(0);
+}
