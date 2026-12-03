@@ -7,6 +7,16 @@
 
 "use strict";
 
+// The JSON data
+let playlistData = undefined;
+
+/**
+ * Load the JSON data
+ */
+function preload() {
+  playlistData = loadJSON("assets/json/playlist.json");
+}
+
 /**
  * Creates the canvas
 */
