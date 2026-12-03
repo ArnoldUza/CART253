@@ -35,10 +35,11 @@ let playing = false;
 async function setup() {
     createCanvas(960, 600);
 
-     rollScene();
+
 
     playlistData = await loadJSON("assets/data/playlist.json");
     artData = await loadJSON("assets/data/art.json");
+     rollScene();
 
     // Load every song from playlist.json into the songs array
   for (let songData of playlistData.songs) {
