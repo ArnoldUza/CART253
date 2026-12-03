@@ -28,13 +28,6 @@ const songs = [];
 let current = -1;
 let playing = false;
 
-/**
- * Load the JSON data
- */
-function preload() {
-  playlistData = loadJSON("assets/data/playlist.json");
-  artData = loadJSON("assets/data/art.json");
-}
 
 /**
  * Creates the canvas
@@ -42,13 +35,12 @@ function preload() {
 async function setup() {
     createCanvas(960, 600);
 
-     // Double-check whether your folder is "assets/data/" or "assets/json/"!
-  playlistData = await loadJSON("assets/data/playlist.json");
-  artData = await loadJSON("assets/data/art.json");
+    playlistData = await loadJSON("assets/data/playlist.json");
+    artData = await loadJSON("assets/data/art.json");
 
     // Load every song from playlist.json into the songs array
   for (let songData of playlistData.songs) {
-    addSong(songData.title, songData.artist, songData.file);
+    await addSong(songData.title, songData.artist, songData.file);
   }
     rollScene();
 }
@@ -134,4 +126,27 @@ function drawArt() {
     fill(red(c), green(c), blue(c), 150);
     circle(circ.x, circ.y, circ.size);
   }
+}
+
+
+
+/**
+ * The title screen
+ */
+function drawTitle() {
+  push();
+  noStroke();
+  fill(0, 0, 0, 110);
+  rect(0, 0, width, height);
+
+  textAlign(CENTER, CENTER);
+  fill(255);
+  textStyle(BOLD);
+  textSize(72);
+  text("MOODROOM", width / 2, height / 2 - 40);
+
+  textStyle(NORMAL);
+  textSize(16);
+  text(allLoaded() ? "click to start" : "loading songs...", width / 2, height / 2 + 40);
+  pop();
 }
