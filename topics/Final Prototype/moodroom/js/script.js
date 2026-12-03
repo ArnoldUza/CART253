@@ -150,3 +150,11 @@ function drawTitle() {
   text(allLoaded() ? "click to start" : "loading songs...", width / 2, height / 2 + 40);
   pop();
 }
+
+
+/**
+ * Have all the songs finished loading?
+ */
+function allLoaded() {
+  return playlistData && songs.length === playlistData.songs.length;
+}
