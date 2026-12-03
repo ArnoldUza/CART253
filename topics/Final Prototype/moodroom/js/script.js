@@ -41,9 +41,10 @@ async function setup() {
     artData = await loadJSON("assets/data/art.json");
      rollScene();
 
-    // Load every song from playlist.json into the songs array
-  for (let songData of playlistData.songs) {
-    await addSong(songData.title, songData.artist, songData.file);
+   // Start loading all songs at the same time (in parallel)
+  for (let i = 0; i < playlistData.songs.length; i++) {
+    const songData = playlistData.songs[i];
+    addSong(i, songData.title, songData.artist, songData.file);
   }
     
 }
@@ -71,13 +72,12 @@ function draw() {
  * Makes a song object and adds it to the songs array
  */
 async function addSong(title, artist, path) {
-  const sound = await loadSound(path);
-  songs.push({
+  songs[index] = {
     title: title,
     artist: artist,
-    sound: sound
-  });
-}
+    sound: null
+  };
+  songs[index].sound = await loadSound(path);
 
 /**
  * Plays the song at this index (if it has loaded)
@@ -170,7 +170,7 @@ function drawTitle() {
  * Have all the songs finished loading?
  */
 function allLoaded() {
-  return playlistData && songs.length === playlistData.songs.length;
+  return songs.length > 0 && songs[0] && songs[0].sound !== null;
 }
 
 /**
@@ -253,4 +253,5 @@ function keyPressed() {
       playing = true;
     }
   }
+}
 }
