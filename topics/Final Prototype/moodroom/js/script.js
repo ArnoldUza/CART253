@@ -40,6 +40,7 @@ function setup() {
 */
 function draw() {
     background(30);
+    drawArt();
 }
 
 /**
@@ -64,5 +65,20 @@ function rollScene() {
       y: random(height),
       size: random(40, 200)
     });
+  }
+}
+
+
+/**
+ * Draws the circles
+ */
+function drawArt() {
+  noStroke();
+  for (let i = 0; i < scene.circles.length; i++) {
+    const circ = scene.circles[i];
+    const c = scene.colors[i % scene.colors.length];
+
+    fill(red(c), green(c), blue(c), 150);
+    circle(circ.x, circ.y, circ.size);
   }
 }
