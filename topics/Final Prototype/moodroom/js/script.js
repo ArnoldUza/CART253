@@ -170,5 +170,23 @@ function drawList() {
   fill(0, 0, 0, 140);
   rect(40, 40, 400, 440, 12);
 
+   textAlign(LEFT, TOP);
+
+  for (let i = 0; i < songs.length; i++) {
+    const y = 65 + i * 48;
+
+    // Highlight the current song
+    fill(i === current ? "#FFD166" : 255);
+    textStyle(BOLD);
+    textSize(15);
+    text(songs[i].title, 65, y);
+
+    fill(190);
+    textStyle(NORMAL);
+    textSize(12);
+    text(songs[i].artist, 65, y + 18);
+
+  }
+
   pop();
 }
