@@ -71,7 +71,7 @@ function draw() {
 /**
  * Makes a song object and adds it to the songs array
  */
-async function addSong(title, artist, path) {
+async function addSong(index, title, artist, path) {
   songs[index] = {
     title: title,
     artist: artist,
