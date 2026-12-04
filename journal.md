@@ -81,3 +81,19 @@ I want to replace the simple shapes with custom image graphics and animated spri
 
 ![screenshot](./topics/arrays/Arrays-prototype-1/airplanes.png)
 
+## Final Prototype: Journal Entry 1
+
+
+My final project is called Moodroom. It's a small music player, a bit like Spotify. There's a list of songs on the screen, I click one, it plays, and the background changes to a random set of colors and circles. I wanted my songs and my colors to live in JSON files instead of being typed into the code, so I can change my playlist or add new colors without touching the program itself.
+
+Right now the project loads playlist.json and art.json. The rollScene() function picks a random palette with random(), turns the hex colors into p5 colors with color(), and fills an array with 15 circles at random positions and sizes. Then drawArt() loops through that array to draw them. I liked seeing the same ideas from my arrays prototype (an array of objects and one for loop) become something I actually want to use.
+
+The sound part taught me the most. Browsers block audio until the user clicks, so I made a title screen with a state variable and userStartAudio(). Loading the mp3s also takes time, so I changed setup() to an async function and used await with loadJSON() and loadSound(). I wait for the first song to load so the screen can say "click to start" quickly, and the other songs keep loading in the background.
+
+For the song list, drawList() loops through the songs array and writes each title and artist, and the current song turns yellow. In mousePressed() I loop through the same rows to check if the mouse is inside one, which taught me that the drawing and the clicking have to use the same numbers. The space bar pauses and resumes. I also renamed my mp3 files to short lowercase names with dashes, because file names with spaces and accents are risky for paths.
+
+Right now it still doesn't do everything I want. The circles don't move, even though my code header says "moving background". Songs don't go to the next one on their own, and there are no next and previous keys yet. I also want people to be able to drop in their own audio files. If I have time, I'd like to bring back some simple movement in the circles, maybe using more stuff from my earlier prototypes.
+
+My biggest takeaway is that rebuilding something step by step teaches me far more than reading a finished file. I can now explain why each function is there and what would break without it.
+
+![screenshot](./topics/final-prototype/moodroom.png)
