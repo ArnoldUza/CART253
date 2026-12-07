@@ -82,6 +82,7 @@ async function addSong(index, title, artist, path) {
   };
   songs[index].sound = await loadSound(path);
 }
+
 /**
  * Plays the song at this index (if it has loaded)
  */
@@ -102,6 +103,21 @@ function playSong(index) {
 
   // New song = new random background
   rollScene();
+}
+
+/**
+ * Play/Pause
+ */
+function togglePlay(){
+  if(current < 0){
+    playSong(0);
+  } else if (playing){
+    songs[current].sound.pause();
+    playing = false;
+  } else {
+    songs[current].sound.play();
+    playing = true;
+  }
 }
 
 
