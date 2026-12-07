@@ -120,6 +120,13 @@ function togglePlay(){
   }
 }
 
+/**
+ * Go to the next (step = 1) or previous (step = -1) song
+ */
+function changeSong(step){
+  playSong((current + step + songs.length )) % songs.length;
+}
+
 
 /**
  * Picks a random palette from art.json and makes random circles
