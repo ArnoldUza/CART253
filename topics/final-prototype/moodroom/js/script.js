@@ -241,7 +241,7 @@ function drawList() {
     // Small hint at the bottom
   fill(160);
   textSize(11);
-  text(playing ? "SPACE to pause • Click a song to play" : "PAUSED • SPACE to resume", 65, 450);
+  text(playing ? "SPACE to pause • ARROWS for prev/next" : "PAUSED • SPACE to resume", 65, 450);
 
 
   pop();
@@ -280,13 +280,17 @@ function mousePressed() {
  * Spacebar: pause or resume
  */
 function keyPressed() {
-  if (state === "player" && key === " ") {
-    if (playing) {
-      songs[current].sound.pause();
-      playing = false;
-    } else {
-      songs[current].sound.play();
-      playing = true;
-    }
+  if (state !== "player") {
+    return;
+  }
+
+  if (key === " ") {
+    togglePlay();
+  } else if (key === "ArrowRight") {
+    changeSong(1);
+  } else if (key === "ArrowLeft") {
+    changeSong(-1);
+  } else {
+    return;
   }
 }
