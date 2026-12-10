@@ -33,9 +33,9 @@ let playing = false;
  * Creates the canvas
 */
 async function setup() {
-    createCanvas(960, 600);
+    const canvas = createCanvas(960, 600);
     // Dropping a file on the canvas 
-  canvas.drop(gotFile);
+    canvas.drop(gotFile);
 
 
 
@@ -43,14 +43,14 @@ async function setup() {
     artData = await loadJSON("assets/data/art.json");
      rollScene();
 
-const first = playlistData.songs[0];
-await addSong(0, first.title, first.artist, first.file);
+    const first = playlistData.songs[0];
+    await addSong(0, first.title, first.artist, first.file);
 
-// charging the other in the background
-for (let i = 1; i < playlistData.songs.length; i++) {
-  const songData = playlistData.songs[i];
-  addSong(i, songData.title, songData.artist, songData.file);
-}
+    // charging the other in the background
+    for (let i = 1; i < playlistData.songs.length; i++) {
+      const songData = playlistData.songs[i];
+      addSong(i, songData.title, songData.artist, songData.file);
+    }
     
 }
 
@@ -145,7 +145,7 @@ function togglePlay(){
  * Go to the next (step = 1) or previous (step = -1) song
  */
 function changeSong(step){
-  playSong((current + step + songs.length )) % songs.length;
+  playSong((current + step + songs.length ) % songs.length);
 }
 
 /**
