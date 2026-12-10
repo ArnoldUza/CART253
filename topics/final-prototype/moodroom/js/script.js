@@ -48,7 +48,7 @@ async function setup() {
 
     playlistData = await loadJSON("assets/data/playlist.json");
     artData = await loadJSON("assets/data/art.json");
-     rollScene();
+     rollScene(random(Object.keys(artData.moods)));
 
     const first = playlistData.songs[0];
     await addSong(0, first.title, first.artist, first.mood, first.file);
@@ -91,7 +91,7 @@ function draw() {
 /**
  * Makes a song object and adds it to the songs array
  */
-async function addSong(index, title, artist, path) {
+async function addSong(index, title, artist, mood, path) {
   songs[index] = {
     title: title,
     artist: artist,
@@ -136,6 +136,7 @@ function gotFile(file) {
   if (file.type === "audio") {
     // Using the file name without ".mp3" (or any ending) as the title
     const title = file.name.replace(/\.[^/.]+$/, "");
+    const mood = random(Object.keys(artData.moods));
     // Adding it at the end of the list. file.data is the sound itself.
     addSong(songs.length, title, "Added by you", mood, file.data);
   }
@@ -177,7 +178,7 @@ function checkSongEnded() {
  * Picks a random palette from art.json and makes random circles
  */
 function rollScene(mood) {
-  const palette = random(artData.moods[mood].palettes);
+  const palette = random(artData.moods[mood]);
 
   scene.background = color(palette.background);
    scene.style = random(["orbs", "waves"]);
@@ -374,4 +375,6 @@ function keyPressed() {
   } else {
     return;
   }
+
+  return false;
 }
