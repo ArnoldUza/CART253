@@ -68,7 +68,8 @@ function draw() {
     drawTitle();
   } else if (state === "player") {
     drawList();
-  }
+    checkSongEnded();
+  } 
 }
 
 /**
@@ -125,6 +126,15 @@ function togglePlay(){
  */
 function changeSong(step){
   playSong((current + step + songs.length )) % songs.length;
+}
+
+/**
+ * If the song finished by itself, go to the next one
+ */
+function checkSongEnded() {
+  if (playing && !songs[current].sound.isPlaying()) {
+    changeSong(1);
+  }
 }
 
 
