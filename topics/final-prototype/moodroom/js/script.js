@@ -34,6 +34,8 @@ let playing = false;
 */
 async function setup() {
     createCanvas(960, 600);
+    // Dropping a file on the canvas 
+  canvas.drop(gotFile);
 
 
 
@@ -104,6 +106,24 @@ function playSong(index) {
 
   // New song = new random background
   rollScene();
+}
+
+
+/**
+ * Called when a file is dropped on the canvas
+ */
+function gotFile(file) {
+  // Only after the player has started (the browser needs a click first)
+  if (state !== "player") {
+    return;
+  }
+
+  if (file.type === "audio") {
+    // Using the file name without ".mp3" (or any ending) as the title
+    const title = file.name.replace(/\.[^/.]+$/, "");
+    // Adding it at the end of the list. file.data is the sound itself.
+    addSong(songs.length, title, "Added by you", file.data);
+  }
 }
 
 /**
