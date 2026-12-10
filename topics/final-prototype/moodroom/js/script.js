@@ -51,12 +51,12 @@ async function setup() {
      rollScene();
 
     const first = playlistData.songs[0];
-    await addSong(0, first.title, first.artist, first.file);
+    await addSong(0, first.title, first.artist, first.mood, first.file);
 
     // charging the other in the background
     for (let i = 1; i < playlistData.songs.length; i++) {
       const songData = playlistData.songs[i];
-      addSong(i, songData.title, songData.artist, songData.file);
+      addSong(i, songData.title, songData.artist, songData.mood, songData.file);
     }
     
 }
@@ -95,6 +95,7 @@ async function addSong(index, title, artist, path) {
   songs[index] = {
     title: title,
     artist: artist,
+    mood: mood,
     sound: null
   };
   songs[index].sound = await loadSound(path);
@@ -119,7 +120,7 @@ function playSong(index) {
   playing = true;
 
   // New song = new random background
-  rollScene();
+  rollScene(song.mood);
 }
 
 
@@ -136,7 +137,7 @@ function gotFile(file) {
     // Using the file name without ".mp3" (or any ending) as the title
     const title = file.name.replace(/\.[^/.]+$/, "");
     // Adding it at the end of the list. file.data is the sound itself.
-    addSong(songs.length, title, "Added by you", file.data);
+    addSong(songs.length, title, "Added by you", mood, file.data);
   }
 }
 
@@ -175,8 +176,8 @@ function checkSongEnded() {
 /**
  * Picks a random palette from art.json and makes random circles
  */
-function rollScene() {
-  const palette = random(artData.palettes);
+function rollScene(mood) {
+  const palette = random(artData.moods[mood].palettes);
 
   scene.background = color(palette.background);
    scene.style = random(["orbs", "waves"]);
