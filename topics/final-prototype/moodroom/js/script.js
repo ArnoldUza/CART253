@@ -28,6 +28,12 @@ const songs = [];
 let current = -1;
 let playing = false;
 
+// Reads the music (we only use its bass)
+let fft = undefined;
+
+// How strong the bass is right now, 0 to 1
+let level = 0;
+
 
 /**
  * Creates the canvas
@@ -64,6 +70,13 @@ function draw() {
   }
 
   background(scene.background);
+
+  if (playing) {
+    fft.analyze();
+    level = fft.getEnergy("bass") / 255;
+  } else {
+    level = 0;
+  }
   drawArt();
 
   if (state === "title") {
@@ -174,11 +187,13 @@ function rollScene() {
 
   // Make the circles (they stay where they are)
   scene.circles = [];
-  for (let i = 0; i < 15; i++) {
+    for (let i = 0; i < 15; i++) {
     scene.circles.push({
       x: random(width),
       y: random(height),
-      size: random(40, 200)
+      size: random(40, 200),
+      speedX: random(-1, 1),
+      speedY: random(-1, 1)
     });
   }
 }
@@ -193,8 +208,18 @@ function drawArt() {
     const circ = scene.circles[i];
     const c = scene.colors[i % scene.colors.length];
 
+    // Move (faster when the bass hits)
+    circ.x += circ.speedX * (1 + level * 4);
+    circ.y += circ.speedY * (1 + level * 4);
+
+    // Wrap around the edges
+    if (circ.x < 0) circ.x = width;
+    if (circ.x > width) circ.x = 0;
+    if (circ.y < 0) circ.y = height;
+    if (circ.y > height) circ.y = 0;
+
     fill(red(c), green(c), blue(c), 150);
-    circle(circ.x, circ.y, circ.size);
+    circle(circ.x, circ.y, circ.size * (1 + level));
   }
 }
 
@@ -258,7 +283,7 @@ function drawList() {
 
   }
 
-    // Small hint at the bottom
+  // Small hint at the bottom
   fill(160);
   textSize(11);
   text(playing ? "SPACE to pause • ARROWS for prev/next" : "PAUSED • SPACE to resume", 65, 545);
@@ -274,6 +299,7 @@ function drawList() {
  */
 function startPlayer() {
   userStartAudio();
+  fft = new p5.FFT();
   state = "player";
   playSong(0);
 }
