@@ -14,6 +14,7 @@ let artData = undefined;
 //whatever the current background is: a colour and an array of circles
 const scene = {
     background: undefined,
+    style: "orbs",
     colors: [],
     circles: []
 }
@@ -178,6 +179,7 @@ function rollScene() {
   const palette = random(artData.palettes);
 
   scene.background = color(palette.background);
+   scene.style = random(["orbs", "waves"]);
 
   // Turn the palette's hex strings into p5 colours
   scene.colors = [];
@@ -198,11 +200,21 @@ function rollScene() {
   }
 }
 
+/**
+ * Draws whichever art style was picked
+ */
+function drawArt() {
+  if (scene.style === "waves") {
+    drawWaves();
+  } else {
+    drawOrbs();
+  }
+}
 
 /**
  * Draws the circles
  */
-function drawArt() {
+function drawOrbs() {
   noStroke();
   for (let i = 0; i < scene.circles.length; i++) {
     const circ = scene.circles[i];
