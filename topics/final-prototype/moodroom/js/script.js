@@ -238,7 +238,7 @@ function drawList() {
 
   // Dark box behind the list
   fill(0, 0, 0, 140);
-  rect(40, 40, 400, 440, 12);
+  rect(40, 40, 400, 540, 12);
 
    textAlign(LEFT, TOP);
 
@@ -261,7 +261,8 @@ function drawList() {
     // Small hint at the bottom
   fill(160);
   textSize(11);
-  text(playing ? "SPACE to pause • ARROWS for prev/next" : "PAUSED • SPACE to resume", 65, 450);
+  text(playing ? "SPACE to pause • ARROWS for prev/next" : "PAUSED • SPACE to resume", 65, 545);
+  text("drop an audio file here to add it", 65, 560);
 
 
   pop();
