@@ -235,6 +235,27 @@ function drawOrbs() {
   }
 }
 
+/**
+ * Layers of colour waves that get taller with the bass
+ */
+function drawWaves() {
+  noStroke();
+  for (let layer = 0; layer < 4; layer++) {
+    const c = scene.colors[layer % scene.colors.length];
+    fill(red(c), green(c), blue(c), 150);
+
+    beginShape();
+    for (let x = 0; x <= width; x += 10) {
+      const y = height / 2 + layer * 40
+        + sin(x * 0.01 + frameCount * 0.03 * (layer + 1)) * (30 + level * 100);
+      vertex(x, y);
+    }
+    vertex(width, height);
+    vertex(0, height);
+    endShape(CLOSE);
+  }
+}
+
 
 
 /**
