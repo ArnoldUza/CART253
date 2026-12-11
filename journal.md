@@ -97,3 +97,19 @@ Right now it still doesn't do everything I want. The circles don't move, even th
 My biggest takeaway is that rebuilding something step by step teaches me far more than reading a finished file. I can now explain why each function is there and what would break without it.
 
 ![screenshot](./topics/final-prototype/moodroom.png)
+
+
+
+## Final Prototype: Journal Entry 2
+
+This week I spent mostly debugging Moodroom instead of adding new features. I improved upon some controls (next, previous, pause), moods, uploading your own audio files, adding a second art style, auto advance… I also debugged some stuff. I’m most satisfied with moods because previously any song could be any colour. 
+
+Instead of choosing a random color from a huge list of colors now each song will have a mood (neon or calm) and art.json will contain lists of colors for each mood. Also instead of just having circles I also implemented waves and instead of just randomly choosing a color from all of the colors I will randomly choose to draw waves or circles. I also fixed up the playlist.json to include a mood for each of the songs and updated rollScene() to take the mood so that if you pick a calm song it won’t be bright neon colors. 
+
+Other than that, I didn’t have to change anything in draw(). There were some smaller bugs which I was able to identify by looking at the error message: In addSong() the file path was wrong since the mood parameter wasn’t specified, and in art.json there was an unnecessary level which resulted in “palette.colors is not iterable” so I investigated a bit more into how to access the colors in the json file and made the appropriate changes. When I eventually removed the part responsible for the bass effect, I forgot to remove a corresponding draw call resulting in the screen being filled with a color only. I made sure to think more carefully about what exactly I’m removing when I remove code.
+
+This made draw() crash every frame, so I could hear the music but not see anything. I checked the methods and found that the FFT only has analyze() and waveform(). I tried to calculate the bass, but it didn’t work well, so I decided to remove it. I prefer a smaller project that works over a fancy feature that doesn’t. The art still moves, but it doesn’t respond to the song. Auto-advance had a similar problem. isPlaying() wasn’t reliable in the new p5.sound, so the next song didn’t start. Now, I count the seconds myself with deltaTime and compare them to the song’s duration(). 
+
+The count only goes up while playing, so pausing doesn’t skip to the next song. From a user experience view, I designed it to be easy. There’s a title screen so the browser allows sound, the current song is yellow in the list, and the keys work like a real music player. Dropped songs get a random mood since they don’t have one. I learned that code that works in one version of a library can fail in another, and the console error is very helpful. I also learned that a smaller working version is better than a bigger broken one. I still find async and await a bit confusing, and I want to understand why isPlaying() didn’t work.
+
+![screenshot](./topics/final-prototype/moodroom2.png)
