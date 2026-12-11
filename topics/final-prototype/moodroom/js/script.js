@@ -2,7 +2,13 @@
  * Moodroom
  * Arnold I Uzabakiriho
  * 
- * A music player where every song gets its own moving background.
+ * A music player. Each song gets a random background (circles or waves)
+ * with colours picked from art.json based on the song's mood.
+ *
+ * Attribution:
+ * - Structure follows the CART 253 examples (states, JSON, sound)
+ * - Made with help from an AI assistant (mostly for debugging and for explaining the deeper parts)
+ * - Libraries: p5.js and p5.sound.js (https://p5js.org)
  */
 
 "use strict";
@@ -192,7 +198,7 @@ function rollScene(mood) {
     scene.colors.push(color(hex));
   }
 
-  // Make the circles (they stay where they are)
+  // Make the circles
   scene.circles = [];
     for (let i = 0; i < 15; i++) {
     scene.circles.push({

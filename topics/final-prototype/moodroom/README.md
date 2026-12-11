@@ -1,23 +1,21 @@
-# TITLE OF PROJECT
+# Moodroom
 
-AUTHOR NAME
+Arnold I Uzabakiriho
 
 [View this project online](URL_FOR_THE_RUNNING_PROJECT)
 
 ## Description
+Moodroom is a small music player, a bit like Spotify. A list of songs sits on the left of the screen. When you play a song, the background gets a new random look: either drifting circles or sliding waves, in colours picked from a palette that matches the song's mood (calm or neon).
 
-This description should help the reader understand what the program is, anything they should know to be able to experience it (controls, special features, etc.), and what the desired user experience is. For example:
+The songs and the colours are not typed into the code. They live in two JSON files, `playlist.json` and `art.json`, so the playlist and the palettes can be changed without touching `script.js`.
 
 ## Attribution
 
-This bit should attribute any code, assets or other elements used taken from other sources. For example:
-
-> - This project uses [p5.js](https://p5js.org).
-> - The clown image is a capture of the clown from the Apple emoji character set.
-> - The barking sound effect is "single dog bark 1" by crazymonke9 from freesound.org: https://freesound.org/people/crazymonke9/sounds/418107/
+ * - Structure follows the CART 253 examples (states, JSON, sound)
+ * - Made with help from an AI assistant 
+ * - Libraries: p5.js and p5.sound.js (https://p5js.org)
+ * - The songs in the playlist belong to their artists (Nujabes, Kanye West, GALNERYUS, J.S. Bach, Lucy Bedroque, slayr, Frédéric Chopin, Yoko Shimomura). They are only used here for a class project.
 
 ## License
 
-This bit could include the license you want to apply to your work. For example:
-
-> This project is licensed under a Creative Commons Attribution ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en)) license with the exception of libraries and other components with their own licenses.
+> This project is licensed under a Creative Commons Attribution ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en)) license with the exception of libraries and other components with their own licenses, and with the exception of the songs, which belong to their artists.
