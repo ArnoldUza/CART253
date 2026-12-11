@@ -225,6 +225,9 @@ function drawOrbs() {
     const circ = scene.circles[i];
     const c = scene.colors[i % scene.colors.length];
 
+    // Move
+    circ.x += circ.speedX;
+    circ.y += circ.speedY;
 
     // Wrap around the edges
     if (circ.x < 0) circ.x = width;
@@ -233,11 +236,12 @@ function drawOrbs() {
     if (circ.y > height) circ.y = 0;
 
     fill(red(c), green(c), blue(c), 150);
+    circle(circ.x, circ.y, circ.size);
   }
 }
 
 /**
- * Layers of colour waves that get taller with the bass
+ * Layers of colour waves 
  */
 function drawWaves() {
   noStroke();
