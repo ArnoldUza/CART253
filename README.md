@@ -126,3 +126,19 @@ A screen shows 102 deep-sea divers swimming up. The divers move with the water c
 A space game shows 40 fast meteors falling on the screen. Moving your mouse creates a shield that blows up the meteors with a sound effect.
 ![screenshot](./topics/arrays/Arrays-prototype-3/Meteors.png)
 [Live version](https://arnolduza.github.io/CART253/topics/arrays/Arrays-prototype-3) | [Code](https://github.com/ArnoldUza/CART253/tree/main/topics/arrays/Arrays-prototype-3)
+
+
+## Final Project
+
+[Reflective Journal](https://arnolduza.github.io/CART253/journal.html)
+
+### Moodroom
+
+A music player. Each song gets a random background (circles or waves)
+with colours picked from art.json based on the song's mood.
+ 
+![Screenshot of prototype](./topics/final-prototype/moodroom2.png)
+
+[View online](https://arnolduza.github.io/CART253/topics/final-prototype/moodroom/)
+
+[View code](https://github.com/ArnoldUza/CART253/tree/main/topics/final-prototype)
