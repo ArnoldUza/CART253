@@ -28,12 +28,10 @@ const songs = [];
 // Which song is current (-1 = none) and is it playing?
 let current = -1;
 let playing = false;
+// Seconds the current song has been playing
+let songTime = 0;
 
-// Reads the music (we only use its bass)
-let fft = undefined;
 
-// How strong the bass is right now, 0 to 1
-let level = 0;
 
 
 /**
@@ -72,12 +70,7 @@ function draw() {
 
   background(scene.background);
 
-  if (playing) {
-    fft.analyze();
-    level = fft.getEnergy("bass") / 255;
-  } else {
-    level = 0;
-  }
+  
   drawArt();
 
   if (state === "title") {
@@ -118,6 +111,8 @@ function playSong(index) {
   current = index;
   song.sound.play();
   playing = true;
+  songTime = 0;
+  
 
   // New song = new random background
   rollScene(song.mood);
@@ -168,7 +163,15 @@ function changeSong(step){
  * If the song finished by itself, go to the next one
  */
 function checkSongEnded() {
-  if (playing && !songs[current].sound.isPlaying()) {
+  if (!playing) {
+    return;
+  }
+
+  // Count seconds only while playing (pausing stops the count)
+  songTime += deltaTime / 1000;
+
+  const length = songs[current].sound.duration();
+  if (length > 0 && songTime >= length) {
     changeSong(1);
   }
 }
@@ -178,7 +181,7 @@ function checkSongEnded() {
  * Picks a random palette from art.json and makes random circles
  */
 function rollScene(mood) {
-  const palette = random(artData.moods[mood]);
+  const palette = random(artData.moods[mood].palettes);
 
   scene.background = color(palette.background);
    scene.style = random(["orbs", "waves"]);
@@ -222,9 +225,6 @@ function drawOrbs() {
     const circ = scene.circles[i];
     const c = scene.colors[i % scene.colors.length];
 
-    // Move (faster when the bass hits)
-    circ.x += circ.speedX * (1 + level * 4);
-    circ.y += circ.speedY * (1 + level * 4);
 
     // Wrap around the edges
     if (circ.x < 0) circ.x = width;
@@ -233,7 +233,6 @@ function drawOrbs() {
     if (circ.y > height) circ.y = 0;
 
     fill(red(c), green(c), blue(c), 150);
-    circle(circ.x, circ.y, circ.size * (1 + level));
   }
 }
 
@@ -249,7 +248,7 @@ function drawWaves() {
     beginShape();
     for (let x = 0; x <= width; x += 10) {
       const y = height / 2 + layer * 40
-        + sin(x * 0.01 + frameCount * 0.03 * (layer + 1)) * (30 + level * 100);
+        + sin(x * 0.01 + frameCount * 0.03 * (layer + 1)) * 40;
       vertex(x, y);
     }
     vertex(width, height);
@@ -329,12 +328,12 @@ function drawList() {
 }
 
 
+
 /**
  * Gets the audio going and moves to the player
  */
 function startPlayer() {
   userStartAudio();
-  fft = new p5.FFT();
   state = "player";
   playSong(0);
 }
